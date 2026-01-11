@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pandino 18 — Panda Quest</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="dot"></div>
+        <span>Panda Quest</span>
+      </div>
+      <button class="chip" id="openHelp" type="button">Come funziona</button>
+    </header>
+
+    <section class="deck" id="deck">
+      <!-- SLIDE 0 -->
+      <section class="slide is-active" data-step="0">
+        <div class="card">
+          <div class="badge">🐼 Panda & Pandino</div>
+          <h1>Buon 18° <span class="accent">Pandino</span></h1>
+          <p class="muted">Ho preparato una mini-avventura con foto + quiz. Alla fine… sorpresa.</p>
+
+          <div class="actions">
+            <button class="btn" id="startBtn" type="button">Inizia</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 1 -->
+      <section class="slide" data-step="1">
+        <div class="story">
+          <div class="media">
+            <img src="./img1.jpeg" alt="Foto 1" />
+          </div>
+          <div class="card">
+            <div class="pill">Tappa 1</div>
+            <h2>Modalità Panda: attivata</h2>
+            <p class="muted" id="t1">Da qui in poi, solo energia panda e ricordi belli.</p>
+            <div class="actions">
+              <button class="btn ghost" data-prev type="button">Indietro</button>
+              <button class="btn" data-next type="button">Avanti</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2 -->
+      <section class="slide" data-step="2">
+        <div class="story">
+          <div class="media">
+            <img src="./img2.jpeg" alt="Foto 2" />
+          </div>
+          <div class="card">
+            <div class="pill">Tappa 2</div>
+            <h2>Piccola lore</h2>
+            <p class="muted" id="t2">Auguri pandino e sempre Nives Merda.</p>
+            <div class="actions">
+              <button class="btn ghost" data-prev type="button">Indietro</button>
+              <button class="btn" data-next type="button">Avanti</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3 -->
+      <section class="slide" data-step="3">
+        <div class="story">
+          <div class="media">
+            <img src="./img3.jpeg" alt="Foto 3" />
+          </div>
+          <div class="card">
+            <div class="pill">Tappa 3</div>
+            <h2>Ultimo indizio (senza spoiler)</h2>
+            <p class="muted" id="t3">“Si parte”. Fine. Niente altro. 🙂</p>
+            <div class="actions">
+              <button class="btn ghost" data-prev type="button">Indietro</button>
+              <button class="btn" data-next type="button">Vai al quiz</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: QUIZ -->
+      <section class="slide" data-step="4">
+        <div class="card">
+          <div class="pill">Quiz Panda</div>
+          <h2>3 domande. Poi si sblocca la sorpresa.</h2>
+          <p class="muted">Tranquillo: se sbagli ti do un indizio e puoi riprovare.</p>
+
+          <form class="quiz" id="quizForm">
+            <div class="q">
+              <div class="q-title">1) Come ci chiamiamo tra noi?</div>
+              <label class="opt"><input type="radio" name="q1" value="Panda" /> Panda / Pandino</label>
+              <label class="opt"><input type="radio" name="q1" value="Koala" /> Koala / Koalino</label>
+              <label class="opt"><input type="radio" name="q1" value="Gatto" /> Gatto / Gattino</label>
+            </div>
+
+            <div class="q">
+              <div class="q-title">2) Chi è più pazza:</div>
+              <label class="opt"><input type="radio" name="q2" value="Panda" /> Maria Nives Gati</label>
+              <label class="opt"><input type="radio" name="q2" value="Chill" /> Sara Doddi</label>
+            </div>
+
+            <div class="q">
+              <div class="q-title">3) Questa sorpresa è più:</div>
+              <label class="opt"><input type="radio" name="q3" value="Oggetto" /> Un oggetto</label>
+              <label class="opt"><input type="radio" name="q3" value="Esperienza" /> Un’esperienza</label>
+              <label class="opt"><input type="radio" name="q3" value="Indizio" /> Nulla, vista la povertà delle casse</label>
+            </div>
+
+            <div class="quiz-actions">
+              <button class="btn ghost" data-prev type="button">Indietro</button>
+              <button class="btn" id="checkBtn" type="submit">Verifica</button>
+            </div>
+
+            <div class="result" id="quizResult" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: REVEAL -->
+      <section class="slide" data-step="5" id="revealSlide">
+        <div class="card">
+          <div class="badge">🎁 Sorpresa sbloccata</div>
+          <h2 id="revealTitle">Si parte.</h2>
+          <p class="muted" id="revealSubtitle">E adesso ecco tutto, per bene.</p>
+
+          <div class="ticket" id="ticketBox">
+            <div class="row">
+              <div>
+                <div class="k">Andata</div>
+                <div class="v" id="outLine"></div>
+                <div class="m mono" id="outWhen"></div>
+              </div>
+              <div class="tag">✈️</div>
+            </div>
+
+            <div class="row">
+              <div>
+                <div class="k">Ritorno</div>
+                <div class="v" id="backLine"></div>
+                <div class="m mono" id="backWhen"></div>
+              </div>
+              <button class="btn" id="openDetailsBtn" type="button">Apri voucher</button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn ghost" data-prev type="button">Indietro</button>
+            <button class="btn" id="restartBtn" type="button">Riguardalo</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <dialog class="modal" id="helpModal">
+      <form method="dialog" class="modal-card">
+        <div class="modal-head">
+          <div>
+            <div class="pill">🧭 Guida</div>
+            <h3>Come funziona</h3>
+          </div>
+          <button class="icon-btn" value="cancel" aria-label="Chiudi">✕</button>
+        </div>
+        <div class="modal-body">
+          <ul class="bullets">
+            <li>Scorri le tappe con “Avanti”.</li>
+            <li>Fai il quiz (3 domande).</li>
+            <li>Solo alla fine si svela la sorpresa!.</li>
+          </ul>
+        </div>
+        <div class="modal-foot">
+          <button class="btn" value="default">Ok</button>
+        </div>
+      </form>
+    </dialog>
+
+    
+    <footer class="footer"><span class="muted">Panda-made • HTML/CSS/JS</span></footer>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
